@@ -1,0 +1,441 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\pgfplotsset{every axis/.append style={font=\small,tick label style={font=\footnotesize},label style={font=\small}}}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{definition}{Definition}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Second-use screens on open records]{Screening open records for second uses of medicines}
+\hypersetup{pdftitle={Screening open records for second uses of medicines},pdfauthor={Yitzchak Shmalo}}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\date{31 December 2026}
+\subjclass[2020]{62P10, 62F03, 62N02, 92C60}
+\keywords{drug repurposing, multiple testing, negative controls, statistical power, survey mortality linkage}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+Screening open records for second uses of approved medicines tests thousands of candidates, nearly
+all without effect. In a simulated screen of $2000$ candidates with a prior of $0.3\%$ and a spread of $0.17$ in the log
+effects of the null candidates, the Benjamini--Hochberg procedure reports $683$ hits, $2.87$ of them
+real. Calibrating on thirty known-null pairs per source and repeating the test in an independent source
+gives a false-discovery rate of $1.3\%$ averaged over simulated worlds, most of which report nothing; of the hits it reports, $17\%$ are false, and it yields one real
+discovery per thirteen screens. Fitting the spread to the candidates' own estimates, with no controls, gives $5.3\%$ and $50\%$ false among
+reported hits, and both designs fail when the bias has heavy tails. The
+inputs are short: $297$ known-null pairs, only $16$ about death. Linked mortality tables for
+$2{,}037{,}900$ survey adults give the deaths available to a comparison, and in a nutrition survey
+of $54{,}997$ adults no medicine class reaches a protective hazard ratio of $0.80$ if the bias is $0.20$ on the log scale.
+Only $16.7\%$ of trait loci in the GWAS Catalog replicate across publications. No new use of a medicine is claimed.
+\end{abstract}
+\maketitle
+
+\section{The question}\label{sec:question}
+Many approved medicines are used for one condition, and some of them would work for another.
+Open records, such as drug-event reports, survey interviews linked to death records and genetic
+association tables, allow thousands of medicine and outcome pairs to be screened at no cost for
+data. The hope is that a few pairs will stand out. Calibration against negative controls, pairs known
+to have no effect, has been applied to observational drug studies by Schuemie and coauthors~\cite{Schuemie}.
+The false-discovery procedure of Benjamini and Hochberg~\cite{BH} controls the share of false hits only
+when the null $p$-values are honest, which confounded records do not give. Hauben, Aronson and
+Ferner~\cite{Hauben} showed that a published set of negative controls is itself partly misclassified.
+
+Sections~\ref{sec:screen} to~\ref{sec:genetic} build the screen's inputs and measure how much each can
+carry. Section~\ref{sec:screen} gives the arithmetic of a screen of $2000$ candidates. Section~\ref{sec:controls}
+counts the known-null pairs we could assemble. Sections~\ref{sec:nhis} and~\ref{sec:nhanes} give the deaths expected in two
+national surveys and the smallest effect each can detect, and Section~\ref{sec:genetic} looks at genetic tables.
+The table of notation closes the paper. Nothing here tests a medicine against an outcome. A pair that looks promising in a table is not a finding.
+
+\section{The arithmetic of a screen}\label{sec:screen}
+\begin{definition}\label{def:screen}
+A \emph{screen} examines $m$ candidate pairs of a medicine and an outcome, of which a share $\pi$ are real.
+Each candidate has an estimated log effect and a standard error, and its $z$-score $z$ is the estimate divided by its
+standard error. The true log effects of the candidates that are not real are not exactly zero, because of confounding and
+selection: they have a spread $\tau$ around zero, and candidates of the same class share bias with correlation $\rho$.
+\end{definition}
+
+Our central case has $m=2000$, $\pi=0.003$, so about six real candidates, $\tau=0.17$ and $\rho=0.3$.
+
+\begin{definition}\label{def:q}
+The \emph{Benjamini--Hochberg procedure}~\cite{BH} at level $q$ sorts the $m$ candidates by $p$-value and reports the
+candidates with the smallest $p$-values, down to the largest rank at which the $p$-value is at most $q$ times the rank divided by $m$.
+\end{definition}
+
+With the values above, the procedure at level $q=0.05$ applied to the raw $p$-values reports $683$ hits. Of them $2.87$ are real on average, so the false-discovery
+rate is $99.6\%$. Repeating the test in the same source raises nothing: the share of real pairs
+among hits that replicate there is $0.6\%$, because the same bias gives the same hits.
+
+In the simulations the standard error of a candidate is log-uniform between $0.03$ and $0.2$, the log effect of a real
+candidate is normal with mean $0$ and standard deviation $0.25$, and the bias of a candidate that is not real is normal with
+standard deviation $\tau$. An independent check of the simulation computes the expected number of raw $p<0.05$ rejections by numerical
+integration: for the central case it gives $844.7$ rejections, against $845.9$ simulated.
+
+What does help is calibration against known nulls. Let a source supply about thirty medicine and
+outcome pairs with no effect, or three hundred if the screen is to be done in one stage. The
+spread of their estimates measures $\tau$ directly. Testing against the measured spread, and then
+repeating the test in a second, independent source with its own null pairs and applying a
+Bonferroni correction there, gives a false-discovery rate of $1.3\%$ and a positive predictive value
+of $83\%$. The two figures describe different averages. The rate of $1.3\%$ averages the false share of the hits over
+all simulated worlds, and most worlds report nothing and count as zero. Over all hits reported, false ones are $0.0155$ per screen and real ones $0.0754$, so $17\%$ of
+reported hits are false. The cost is power: the screen delivers $0.075$ real discoveries on average, about one in
+thirteen screens.
+
+A design with no controls also does well in the simulation. It fits a normal spread to the bulk of the candidates' own
+estimates, each with its own standard error, and tests against the fitted spread. Its false-discovery rate is $5.3\%$ and it delivers
+$0.067$ real discoveries per screen, close to the $4.7\%$ and $0.066$ of a screen that knows the true spread; but of the hits it reports, $50\%$ are false. It works because
+the simulated bias is exactly normal, the form the fit assumes, and nearly all candidates are null. If the bias has heavy tails, a
+Student distribution on three degrees of freedom scaled to the same variance, the false-discovery rate of this design rises to $98\%$. The two-stage design with thirty controls per source
+rises to $22\%$, with $34\%$ of its hits real, so it degrades less but is no longer reliable. The controls must also share the candidates' bias: if the controls have half the spread of the candidates, the
+false-discovery rate of the two-stage design is $77\%$ and $10\%$ of its hits are real, and if the candidates carry a shift of $-0.1$ that the controls do not, it is $8\%$ with $45\%$ real.
+The error model matters, and a bias of the wrong shape is not covered by either design.
+
+Figure~\ref{fig:fdr} shows nine designs together.
+Three shortcuts do not help and should not be used: the Bonferroni or Holm~\cite{Holm} correction applied to
+raw $p$-values, an empirical null fitted to the $z$-scores of the candidates themselves, which ignores that their standard errors differ, and a
+spread $\tau$ taken from another source.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.7\textwidth,height=6.6cm,xmin=0,xmax=125,xlabel={false-discovery rate among the hits (\%)},
+ symbolic y coords={{30 controls per source + fresh},{true error known},{fit to bulk, no controls},{300 controls},{100 controls},{30 controls},{raw p + fresh source},{raw p + same source},{raw p (BH)}},
+ ytick=data,y dir=reverse,bar width=7pt,nodes near coords,nodes near coords align={horizontal},every node near coord/.append style={font=\footnotesize},enlarge y limits=0.08]
+\addplot[fill=gray!55,draw=black] coordinates {(1.3,{30 controls per source + fresh}) (4.7,{true error known}) (5.3,{fit to bulk, no controls}) (6.6,{300 controls}) (10.9,{100 controls}) (25.6,{30 controls}) (98.4,{raw p + fresh source}) (99.4,{raw p + same source}) (99.6,{raw p (BH)})};
+\end{axis}
+\end{tikzpicture}
+\caption{False-discovery rate, averaged over worlds, of nine screening designs for $2000$ candidates, prior $0.3\%$, bias spread $\tau=0.17$,
+$20{,}000$ simulated worlds with normally distributed bias. BH is the Benjamini--Hochberg procedure; ``fresh'' and ``same'' say whether the hits are
+repeated in an independent source or in the same one. Three designs are near the nominal rate: the two-stage design with controls in both sources, a screen that knows the true spread, and the fit to the bulk
+without controls. Of the hits reported, $17\%$, $47\%$ and $50\%$ are false in these three.}\label{fig:fdr}
+\end{figure}
+
+\section{Known-null pairs}\label{sec:controls}
+Calibration needs pairs with no expected effect, in the same populations and with the same
+outcome definitions as the screen. We assembled such a list from published reference sets and
+trials. A pair is admitted if its source says it is a negative control, or if a randomised trial
+estimate has a $95\%$ interval inside $0.80$ to $1.25$. Pairs from a trial whose interval excludes
+$1$ are dropped, and so are pairs with a plausible mechanism.
+
+The reference sets are those of the OMOP project~\cite{OMOP} and the EU-ADR project~\cite{EUADR}, and the LEGEND lists are the
+negative-control files of the Legend and LegendT2dm repositories of the OHDSI community~\cite{LegendRepo}; the hypertension study is that of
+Suchard and coauthors~\cite{Suchard}.
+The list has $297$ pairs, covering $140$ medicines and $49$ outcomes (Table~\ref{tab:controls}). Fifty-four rest on a randomised
+estimate, and $243$ on the label given by the authors of a reference set. A published review
+judged $40$ of $233$ negative controls in one such set, $17\%$, misclassified or possibly so~\cite{Hauben}.
+So the second group is weaker than it looks. It is also uneven in what it covers: only $16$ pairs concern
+death, and only $5$ concern death from any cause. The $16$ come from nine studies, and one drug,
+pantoprazole, supplies four of them, so they are not sixteen independent controls. A screen of mortality
+needs about thirty.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source & Pairs\\
+\midrule
+OMOP reference set & 168\\
+EU-ADR reference set & 48\\
+Randomised trials and reviews & 54\\
+LEGEND (hypertension, depression, type 2 diabetes) & 27\\
+\midrule
+Admitted & 297\\
+Rejected, with a reason each & 132\\
+\bottomrule
+\end{tabular}
+\caption{Known-null pairs by source of the label. The LEGEND row sums hypertension ($13$), depression ($5$)
+and type 2 diabetes ($9$). Each rejected pair carries the reason for its removal, such as a trial interval excluding $1$ or a plausible
+mechanism.}\label{tab:controls}
+\end{table}
+
+A shuffle test shows the list does not contain known positives by accident. When the outcomes of
+the pairs are shuffled, a mean of $7.35$ of them collide with the positive controls of the same sets,
+while the list as built has none. A random audit of twenty pairs found one with a credible causal
+link, which was removed. One in twenty is consistent with a true rate anywhere from $0.1\%$ to $25\%$; at the observed
+$5\%$, about $14$ of the other $277$ pairs would also carry a causal link, so the list is not a verified set.
+
+\section{Deaths expected in a national survey}\label{sec:nhis}
+The US National Health Interview Survey, linked to the National Death Index by the
+National Center for Health Statistics~\cite{NCHSlink}, covers survey years 1986 to 2018 apart from 2004. We
+used $2{,}037{,}900$ linkage-eligible adults, $449{,}575$ deaths and $33.8$ million person-years, a crude
+rate of $13.29$ per thousand person-years. Of $2{,}145{,}991$ adults, $108{,}091$, or $5.0\%$, could not be
+linked. Counts of adults, eligible people and deaths agree with the published linkage counts
+for every survey group but one, where the shortfall is exactly the 2004 file.
+
+Death rates by age and sex fall with survey year: for men aged 65 to 74 the rate is $44.4$ per thousand
+person-years in the 1986 survey, $35.1$ in 2000 and $26.7$ in 2014, so a pooled rate should not be used for planning. Rates from the survey agree with
+national life tables at ages 25 to 84, with a median ratio of $0.93$ against a pre-set range of $0.80$ to
+$1.10$. At 85 and over they are low, partly because the survey leaves out people in institutions and misses some deaths:
+$0.24\%$ of people are recorded alive at an age of 100 or more and supply $7$ to $13\%$ of the person-time of the
+compared groups, and removing them moves the ratios at 85 and over from $0.71$--$0.91$ to about $0.76$--$1.05$.
+
+Table~\ref{tab:power} gives, for adults aged 40 to 79 and a two-sided test at level $0.05$ with power $0.8$,
+the smallest hazard ratio that could be detected, as a function of the number of people and the
+share who use the medicine. We obtained it by simulation. The textbook formula of
+Schoenfeld~\cite{Schoenfeld} gives, for each case, the hazard ratio that has power $80\%$; at that ratio the simulated power
+fell outside $75$ to $85\%$ in $1003$ of $1680$ cases, and the formula overstates power for protective effects when few exposed people die.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Follow-up, people & $1\%$ exposed & $5\%$ exposed & $20\%$ exposed\\
+\midrule
+5 years, $1000$ & -- / 6.68 & -- / 3.34 & 0.21 / 2.20\\
+5 years, $10{,}000$ & 0.05 / 2.51 & 0.48 / 1.62 & 0.70 / 1.33\\
+5 years, $100{,}000$ & 0.63 / 1.43 & 0.83 / 1.20 & 0.91 / 1.10\\
+10 years, $1000$ & -- / 4.78 & 0.11 / 2.41 & 0.45 / 1.73\\
+10 years, $10{,}000$ & 0.31 / 1.94 & 0.66 / 1.40 & 0.82 / 1.23\\
+10 years, $100{,}000$ & 0.76 / 1.27 & 0.89 / 1.13 & 0.94 / 1.07\\
+\bottomrule
+\end{tabular}
+\caption{Smallest protective and harmful hazard ratio detectable with power $0.8$, adults aged 40 to 79,
+whole-cohort size, with no confounding.}\label{tab:power}
+\end{table}
+
+Over five years $1000$ adults aged 40 to 79 have about $50$ deaths, over ten years about $119$, and
+adults aged 65 and over about $190$ and $406$. A dash means a protective effect cannot reach
+power $0.8$ at that size. A study with ten thousand people and five per cent exposed can see only a hazard ratio below
+$0.48$ or above $1.62$ in five years, which is larger than any effect to be expected from a medicine on
+death from all causes. The table is a best case: it assumes no confounding and no adjustment, and real analyses will detect less. Figure~\ref{fig:power} plots the five-year columns.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6.2cm,xmode=log,xmin=0.8,xmax=25,ymin=0,ymax=2.8,xlabel={share exposed (\%)},ylabel={hazard ratio},
+ xtick={1,5,20},xticklabels={1,5,20},legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\footnotesize},extra y ticks={1},extra y tick style={grid=major,grid style={dashed,gray}}]
+\addplot[mark=square*,thick,black] coordinates {(1,0.05) (5,0.48) (20,0.70)};
+\addplot[mark=square*,thick,black,forget plot] coordinates {(1,2.51) (5,1.62) (20,1.33)};
+\addplot[mark=triangle*,thick,gray,dashed] coordinates {(1,0.63) (5,0.83) (20,0.91)};
+\addplot[mark=triangle*,thick,gray,dashed,forget plot] coordinates {(1,1.43) (5,1.20) (20,1.10)};
+\legend{$10{,}000$ people,$100{,}000$ people}
+\end{axis}
+\end{tikzpicture}
+\caption{Smallest protective (below $1$) and harmful (above $1$) hazard ratio detectable with power $0.8$ in five years,
+adults aged 40 to 79, by the share of the cohort exposed, for two cohort sizes, from Table~\ref{tab:power}. Ten times more people
+moves the limit from $0.48$ and $1.62$ to $0.83$ and $1.20$ at $5\%$ exposed.}\label{fig:power}
+\end{figure}
+
+\section{Medicine use and deaths in the nutrition survey}\label{sec:nhanes}
+The US National Health and Nutrition Examination Survey~\cite{NHANES} records the prescription medicines
+taken in the past thirty days. For $54{,}997$ adults aged 20 and over in the cycles 1999 to 2018,
+$31{,}230$ reported a prescription medicine, a weighted share of $56.8\%$. Of the $54{,}862$ with
+mortality follow-up, $9{,}152$ died by the end of 2019. Use rose with time: cardiovascular agents from
+$20.5\%$ of adults in 1999--2000 to $29.5\%$ in 2017--2018, metabolic agents from $11.6\%$ to $24.3\%$,
+and psychotherapeutic agents from $7.4\%$ to $14.5\%$. The unweighted share of users in the
+sample, $56.8\%$, equals the weighted one. People who used a prescription medicine carry $7581$ of the
+deaths, $83\%$, which is expected, because users are older.
+
+For the largest class, cardiovascular agents ($17{,}465$ users and $5768$ deaths), a comparison with
+non-users could detect an all-cause hazard ratio only below $0.94$ or above $1.07$ without bias. Now
+assume a bias of $0.14$ to $0.20$ on the log scale, the size of the spread of the null effects in
+Section~\ref{sec:screen}; the survey tables do not measure it. The limit rises. If the bias is a fixed shift, no number of users can reveal a protective
+ratio nearer to $1$ than $0.87$ or $0.82$. If it is extra random error, the limits are about $0.68$ and $0.57$. For none
+of the $55$ classes with at least three hundred users can a protective ratio of $0.80$ be reached at bias $0.20$ under the
+shift rule. If the assumed bias is near the truth, sample size is not what limits the survey: bias is (Figure~\ref{fig:nhanes}).
+The NHIS tables of the previous section assume no confounding and say nothing about this.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6cm,xmin=-0.3,xmax=2.3,ymin=0.4,ymax=1,xtick={0,1,2},xticklabels={no bias,bias $0.14$,bias $0.20$},ylabel={protective hazard ratio detectable},
+ legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\footnotesize},extra y ticks={0.8},extra y tick style={grid=major,grid style={dashed,gray}}]
+\addplot[mark=*,thick,black] coordinates {(0,0.93) (1,0.81) (2,0.76)};
+\addplot[mark=square*,thick,gray] coordinates {(0,0.83) (1,0.73) (2,0.68)};
+\addplot[mark=triangle*,thick,black,dashed] coordinates {(0,0.54) (1,0.47) (2,0.44)};
+\legend{best class,median class,worst class}
+\end{axis}
+\end{tikzpicture}
+\caption{Protective all-cause hazard ratio detectable with power $0.8$ among $55$ medicine classes with at least $300$ users in the
+nutrition survey, with no bias and with a fixed bias of $0.14$ and $0.20$ on the log scale. The dashed line is $0.8$, a $20\%$ lower
+death rate. At bias $0.20$ no class reaches it.}\label{fig:nhanes}
+\end{figure}
+
+\section{The genetic side}\label{sec:genetic}
+The GWAS Catalog~\cite{GWASCat} lists $247{,}789$ studies from $7931$ publications, $2005$ to $2026$, and
+$1{,}213{,}683$ association rows, $1{,}023{,}051$ of them at $p<5\times10^{-8}$. Of the studies, $66.3\%$ include
+only people of European ancestry, and $69\%$ have no association row. Replication is thin. Counting a locus for a trait
+as one unit, with loci taken as windows of $500$ kb on each side, there are $363{,}760$ such trait-loci, of
+which $16.7\%$ are seen in two or more publications and $24.1\%$ in two or more study accessions. Only $2.5\%$ have both
+a European-only and a non-European-only study, which are the only cases in which the samples cannot overlap.
+Across disease areas the share is higher ($21.1\%$ by publication). We set beforehand a bar for a count of replicated
+loci to be informative: replication at least three times what chance gives. The disease areas with the most replicated loci
+fall below this bar.
+
+We also checked a case that bears on the idea of using genetic variants near a drug's target as a proxy for
+the drug. Four lead variants, near the genes \emph{HMGCR}, \emph{PCSK9}, \emph{NPC1L1} and \emph{LDLR}, were
+compared on their effect of LDL cholesterol on coronary artery disease, expressed as an odds ratio per
+standard deviation of LDL: $1.21$ ($0.995$ to $1.48$), $1.73$ ($1.53$ to $1.95$), $2.36$ ($1.56$ to $3.57$) and $1.65$
+($1.50$ to $1.82$). The LDL estimates are those of the European-ancestry file of the Global Lipids Genetics Consortium
+release of 2021~\cite{GLGC}, and the coronary artery disease estimates those of van der Harst and Verweij~\cite{vdHarst}, in the form deposited in the GWAS Catalog under accession GCST005195.
+The four should agree if the drugs act through LDL.
+
+\begin{definition}\label{def:Q}
+\emph{Cochran's statistic}~\cite{Cochran} $Q$ for several estimates is the sum over the estimates of the squared distance from the weighted mean, in
+units of the estimate's standard error, with weights the inverse variances. If the estimates share one true value, it follows a chi-squared
+distribution with one degree of freedom fewer than the number of estimates.
+\end{definition}
+
+\begin{definition}\label{def:p}
+A \emph{$p$-value} is the chance, if there is no effect, of a result at least as extreme as the one seen.
+\end{definition}
+
+The four estimates do not agree: Cochran's $Q$ is
+$12.39$ on $3$ degrees of freedom, $p=0.0062$, and \emph{HMGCR} drives it (Figure~\ref{fig:ldl}). As a control, we drew windows of $200$ kb at random positions, away from any variant associated with LDL, and applied the same coronary-artery-disease
+test to a lead variant in each: it gave $p<0.05$ in $8.3\%$ of the tests, from $1000$ draws of four windows, not $5\%$, and the spread of the outcome $z$-scores was $1.13$, not $1$. The outcome table probably comes from a
+single biobank of $296{,}525$ people that overlaps the LDL sample. A screen that depends on target
+variants should therefore treat this agreement as unproven.
+
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5.8cm,xmode=log,xmin=0.8,xmax=4,xlabel={odds ratio of coronary artery disease per SD of LDL},
+ symbolic y coords={LDLR,NPC1L1,PCSK9,HMGCR},ytick=data,y dir=reverse,enlarge y limits=0.2,
+ xtick={1,1.5,2,3},xticklabels={1,1.5,2,3},extra x ticks={1},extra x tick style={grid=major,grid style={dashed,gray}}]
+\addplot[only marks,mark=square*,black] coordinates {(1.21,HMGCR) (1.73,PCSK9) (2.36,NPC1L1) (1.65,LDLR)};
+\addplot[thick,black,forget plot] coordinates {(0.995,HMGCR) (1.48,HMGCR)};
+\addplot[thick,black,forget plot] coordinates {(1.53,PCSK9) (1.95,PCSK9)};
+\addplot[thick,black,forget plot] coordinates {(1.56,NPC1L1) (3.57,NPC1L1)};
+\addplot[thick,black,forget plot] coordinates {(1.50,LDLR) (1.82,LDLR)};
+\end{axis}
+\end{tikzpicture}
+\caption{Odds ratio of coronary artery disease per standard deviation of LDL cholesterol, with $95\%$ intervals, estimated from one
+lead variant at each of four drug-target genes. The four intervals should agree if each gene acts through LDL; Cochran's $Q$ rejects
+this ($p=0.0062$).}\label{fig:ldl}
+\end{figure}
+
+\section{What a screen would need}\label{sec:discussion}
+A second use that no one knows is the rare thing a screen is hunting for, and the arithmetic of
+Section~\ref{sec:screen} shows that a screen of raw $p$-values on one source will return noise. A usable design needs a
+calibrated spread for each source, from known nulls or, if the bias is known to be normal, from the bulk of the estimates; a second source independent of the first with its own
+nulls; and a population large enough to detect the expected effect. Neither calibration survives heavy-tailed bias. The first needs thirty death
+controls, and we found sixteen, not independent. The second needs an independent source for the same
+medicines and outcomes: the national surveys are two such sources, but they record few medicines in
+common with the genetic tables, and the cholesterol check shows the genetic side is not yet reliable.
+The third is a question of bias, not of size, in the surveys.
+
+None of this is a finding about a medicine. It describes the inputs. It also gives a stopping
+rule: a candidate that appears in an uncalibrated screen has a posterior chance of being real of the order of
+$0.4\%$ here, and should be set aside until it passes the two-source design.
+
+\section*{Open problems}
+\begin{enumerate}
+\item How many independent known-null pairs about death exist for medicines with at least one million users? We
+found sixteen, from nine studies. Is thirty reachable from published trials and reference sets?
+\item The cholesterol check fails on heterogeneity, driven by \emph{HMGCR}. Does it still fail when the
+outcome comes from a sample that does not overlap the LDL sample?
+\item Can the survey bias terms be measured, not assumed, by running the survey comparisons on the known-null
+pairs? The tables here give the power; they do not give the bias.
+\item Does the two-source design keep its $1.3\%$ false-discovery rate when the second source shares some of the
+confounders of the first, as two health surveys do? Is the real bias of survey comparisons closer to normal or to a heavy-tailed law?
+The simulation covers only these two shapes.
+\item What is the cheapest independent second source for a given medicine class, in the sense of the number of
+null pairs needed per source?
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The tables and programs are at
+\url{https://github.com/yspennstate/second-use-screens-on-open-records}.
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public},
+and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic),
+work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents
+record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work
+inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI and medical statistics. The author set the goal, research on second uses of approved medicines from open data, and directed the work. One agent running Claude
+Sonnet 5.5 (Anthropic) wrote the text of the paper, designed the simulations and ran the arithmetic of Section~\ref{sec:screen}, and
+recounted the numbers of the other sections. Fourteen further jobs, each run by its own Claude Sonnet agent,
+built the tables from open files. Each job received a written brief naming the files it might read, the question,
+a fixed random seed and the checks it had to pass, and returned a written result with its scripts; no job saw another
+job's result while it ran. Their outputs were not merged: the Sonnet 5.5 agent read each result against the files, and
+where a figure could not be checked, the text does not use it. Python was used for all counts and simulations; no proof
+assistant was used, and no theorem is claimed. The standard tools of this subject are due to Benjamini and Hochberg~\cite{BH},
+Schoenfeld~\cite{Schoenfeld} and Schuemie and coauthors~\cite{Schuemie}; the negative-control sets are those of the
+OMOP and EU-ADR projects and the LEGEND studies, and their critique is due to Hauben, Aronson and Ferner~\cite{Hauben}.
+What is new here is only the counts, the power tables and the check of the screen's arithmetic on these sources.
+Math Brain~\cite{MathBrainRepo} stored the agents' notes, and the Brain framework~\cite{BrainFramework}
+coordinated them. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{BH} Y.~Benjamini and Y.~Hochberg, Controlling the false discovery rate: a practical and
+powerful approach to multiple testing, \emph{J. R. Stat. Soc. Ser. B} \textbf{57} (1995), 289--300.
+\url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}.
+\bibitem{Schoenfeld} D.~Schoenfeld, Sample-size formula for the proportional-hazards regression
+model, \emph{Biometrics} \textbf{39} (1983), 499--503. \url{https://doi.org/10.2307/2531021}.
+\bibitem{Hauben} M.~Hauben, J.~K.~Aronson and R.~E.~Ferner, Evidence of misclassification of
+drug-event associations classified as gold standard negative controls by the Observational Medical
+Outcomes Partnership (OMOP), \emph{Drug Saf.} \textbf{39} (2016), 421--432.
+\url{https://doi.org/10.1007/s40264-016-0392-2}.
+\bibitem{NCHSlink} National Center for Health Statistics, \emph{2019 public-use linked mortality
+files: methods and analytic considerations}.
+\url{https://www.cdc.gov/nchs/data/datalinkage/2019NDI-Linkage-Methods-and-Analytic-Considerations-508.pdf}
+\bibitem{GWASCat} NHGRI-EBI GWAS Catalog, association and study tables downloaded December 2026.
+\url{https://www.ebi.ac.uk/gwas/}
+\bibitem{Schuemie} M.~J.~Schuemie, M.~S.~Cepeda, M.~A.~Suchard, J.~Yang, Y.~Tian, A.~Schuler, P.~B.~Ryan,
+D.~Madigan and G.~Hripcsak, How confident are we about observational findings in health care: a benchmark
+study, \emph{Harvard Data Science Review} \textbf{2} (2020), issue 1. \url{https://doi.org/10.1162/99608f92.147cc28e}
+\bibitem{Holm} S.~Holm, A simple sequentially rejective multiple test procedure, \emph{Scand. J. Statist.} \textbf{6} (1979), 65--70.
+\url{https://www.jstor.org/stable/4615733}.
+\bibitem{OMOP} P.~B.~Ryan, M.~J.~Schuemie, E.~Welebob, J.~Duke, S.~Valentine and A.~G.~Hartzema, Defining a reference set to support
+methodological research in drug safety, \emph{Drug Saf.} \textbf{36} (2013), S33--S47. \url{https://doi.org/10.1007/s40264-013-0097-8}.
+\bibitem{EUADR} P.~M.~Coloma, P.~Avillach, F.~Salvo, M.~J.~Schuemie et al., A reference standard for evaluation of methods for drug safety signal
+detection using electronic healthcare record databases, \emph{Drug Saf.} \textbf{36} (2013), 13--23. \url{https://doi.org/10.1007/s40264-012-0002-x}.
+\bibitem{Suchard} M.~A.~Suchard, M.~J.~Schuemie, H.~M.~Krumholz, S.~C.~You et al., Comprehensive comparative effectiveness and safety of
+first-line antihypertensive drug classes: a systematic, multinational, large-scale analysis, \emph{Lancet} \textbf{394} (2019), 1816--1826.
+\url{https://doi.org/10.1016/S0140-6736(19)32317-7}.
+\bibitem{LegendRepo} OHDSI, \emph{Legend} and \emph{LegendT2dm} study repositories, file \texttt{inst/settings/NegativeControls.csv}, read December 2026.
+\url{https://github.com/OHDSI/Legend}, \url{https://github.com/ohdsi-studies/LegendT2dm}.
+\bibitem{Cochran} W.~G.~Cochran, The combination of estimates from different experiments, \emph{Biometrics} \textbf{10} (1954), 101--129.
+\url{https://doi.org/10.2307/3001666}.
+\bibitem{NHANES} National Center for Health Statistics, \emph{National Health and Nutrition Examination Survey}, public files with linked mortality
+follow-up, cycles 1999--2018. \url{https://www.cdc.gov/nchs/nhanes/}
+\bibitem{GLGC} Global Lipids Genetics Consortium, 2021 release, European-ancestry LDL cholesterol summary statistics, build 37.
+\url{https://csg.sph.umich.edu/willer/public/glgc-lipids2021/}
+\bibitem{vdHarst} P.~van der Harst and N.~Verweij, Identification of 64 novel genetic loci provides an expanded view on the genetic architecture of
+coronary artery disease, \emph{Circ. Res.} \textbf{122} (2018), 433--443. \url{https://doi.org/10.1161/CIRCRESAHA.117.312086}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\end{thebibliography}
+
+\section*{Table of notation}
+{\renewcommand{\arraystretch}{1.35}\small
+\begin{longtable}{@{}p{.2\textwidth}p{.5\textwidth}p{.11\textwidth}p{.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$m$, $\pi$, $z$ & number of candidate pairs, the share of them that are real, and the $z$-score of a candidate & \mbox{\hyperref[sec:screen]{p.~\pageref*{sec:screen}}} & \mbox{\hyperref[def:screen]{p.~\pageref*{def:screen}}}\\
+$\tau$, $\rho$ & spread of the true log effects of non-real candidates, and the correlation of their bias & \mbox{\hyperref[sec:screen]{p.~\pageref*{sec:screen}}} & \mbox{\hyperref[def:screen]{p.~\pageref*{def:screen}}}\\
+$q$ & level of the false-discovery procedure, here $0.05$ & \mbox{\hyperref[sec:screen]{p.~\pageref*{sec:screen}}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+HR & hazard ratio of death for users against non-users & \mbox{\hyperref[sec:nhis]{p.~\pageref*{sec:nhis}}} & \mbox{\hyperref[tab:power]{p.~\pageref*{tab:power}}}\\
+$Q$ & Cochran's statistic for the four target variants & \mbox{\hyperref[sec:genetic]{p.~\pageref*{sec:genetic}}} & \mbox{\hyperref[def:Q]{p.~\pageref*{def:Q}}}\\
+$p$ & a $p$-value, the chance of a result at least as extreme under no effect & \mbox{\hyperref[sec:genetic]{p.~\pageref*{sec:genetic}}} & \mbox{\hyperref[def:p]{p.~\pageref*{def:p}}}\\
+\bottomrule
+\end{longtable}}
+
+\end{document}

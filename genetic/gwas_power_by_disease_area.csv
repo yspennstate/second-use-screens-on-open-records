@@ -1,0 +1,17 @@
+disease_area,replicated_and_not_trait_loci,unique_loci,unique_replicated_500kb,unique_replicated_250kb,unique_replicated_1Mb,enough: primary,enough: p0=0.02,enough: p0=0.10,enough: OR=1.5,enough: OR=3,enough: accuracy=0.5,enough: accuracy=1,enough_primary_at_all_three_windows,single_traits_reaching_primary,largest_trait,its_replicated_loci
+Metabolic and endocrine,5907,2001,929,1032,780,no,no,yes,no,yes,no,yes,no,0,type 2 diabetes mellitus,617
+Cardiovascular,4585,1617,753,821,635,no,no,yes,no,yes,no,yes,no,0,atrial fibrillation,305
+Cancer,4318,1467,599,678,511,no,no,yes,no,yes,no,yes,no,0,prostate carcinoma,231
+Psychiatric,4603,1673,561,614,494,no,no,yes,no,yes,no,yes,no,0,schizophrenia,297
+Immune and inflammatory,3158,983,449,526,397,no,no,yes,no,yes,no,no,no,0,inflammatory bowel disease,142
+Eye and ear,3200,1339,372,387,349,no,no,no,no,yes,no,no,no,0,refractive error,165
+Neurological,3206,1601,341,350,326,no,no,no,no,yes,no,no,no,0,Alzheimer disease,81
+Respiratory,2149,928,238,256,224,no,no,no,no,no,no,no,no,0,asthma,145
+Digestive and liver,1699,894,217,229,210,no,no,no,no,no,no,no,no,0,diverticular disease,48
+Other disease or symptom,3014,1606,206,207,201,no,no,no,no,no,no,no,no,0,presbycusis,45
+Musculoskeletal,2508,1315,170,168,177,no,no,no,no,no,no,no,no,0,osteoarthritis,46
+Reproductive and pregnancy,484,355,145,157,140,no,no,no,no,no,no,no,no,0,uterine corpus leiomyoma,91
+Skin,921,491,111,115,108,no,no,no,no,no,no,no,no,0,androgenetic alopecia,35
+Kidney and urogenital,617,383,78,74,79,no,no,no,no,no,no,no,no,0,nephrolithiasis,43
+Infectious,711,577,55,55,60,no,no,no,no,no,no,no,no,0,COVID-19,39
+Blood disorders,103,72,4,5,4,no,no,no,no,no,no,no,no,0,Iron deficiency anemia,3

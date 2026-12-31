@@ -1,0 +1,15 @@
+drug-response studies 2232 of which filed there only because of the word cytotoxicity 135
+loci | all categories | trait-loci 363760 rep_2+_publications 60816 (16.7%) | rep_2+_study_accessions 87771 (24.1%) | rep_same_variant_2+_publications 30187 (8.3%) | rep_European_only_and_non_European_only 9156 (2.5%)
+loci | disease areas + other disease | trait-loci 41183 rep_2+_publications 8707 (21.1%) | rep_2+_study_accessions 13810 (33.5%) | rep_same_variant_2+_publications 4560 (11.1%) | rep_European_only_and_non_European_only 1383 (3.4%)
+loci_keyed_on_reported_name | all categories | trait-loci 405808 rep_2+_publications 53402 (13.2%) | rep_2+_study_accessions 78414 (19.3%) | rep_same_variant_2+_publications 24572 (6.1%) | rep_European_only_and_non_European_only 8385 (2.1%)
+loci_keyed_on_reported_name | disease areas + other disease | trait-loci 49550 rep_2+_publications 8074 (16.3%) | rep_2+_study_accessions 13385 (27.0%) | rep_same_variant_2+_publications 4213 (8.5%) | rep_European_only_and_non_European_only 1286 (2.6%)
+loci_synonyms_merged | all categories | trait-loci 363511 rep_2+_publications 60754 (16.7%) | rep_2+_study_accessions 87642 (24.1%) | rep_same_variant_2+_publications 30163 (8.3%) | rep_European_only_and_non_European_only 9142 (2.5%)
+loci_synonyms_merged | disease areas + other disease | trait-loci 40934 rep_2+_publications 8645 (21.1%) | rep_2+_study_accessions 13681 (33.4%) | rep_same_variant_2+_publications 4536 (11.1%) | rep_European_only_and_non_European_only 1369 (3.3%)
+loci_250kb | all categories | trait-loci 388265 rep_2+_publications 62962 (16.2%) | rep_2+_study_accessions 91437 (23.6%) | rep_same_variant_2+_publications 31238 (8.0%) | rep_European_only_and_non_European_only 9309 (2.4%)
+loci_250kb | disease areas + other disease | trait-loci 43629 rep_2+_publications 8882 (20.4%) | rep_2+_study_accessions 14226 (32.6%) | rep_same_variant_2+_publications 4696 (10.8%) | rep_European_only_and_non_European_only 1354 (3.1%)
+loci_1Mb | all categories | trait-loci 341016 rep_2+_publications 58157 (17.1%) | rep_2+_study_accessions 83411 (24.5%) | rep_same_variant_2+_publications 29013 (8.5%) | rep_European_only_and_non_European_only 9009 (2.6%)
+loci_1Mb | disease areas + other disease | trait-loci 38825 rep_2+_publications 8518 (21.9%) | rep_2+_study_accessions 13363 (34.4%) | rep_same_variant_2+_publications 4436 (11.4%) | rep_European_only_and_non_European_only 1416 (3.6%)
+genome-wide hits without position 185579 of 1023051 = 18.1%
+studies with no association row 69.0%
+disease-category studies 39967 associations 191326
+studies in the 10 largest publications 95058 of 247789

@@ -1,0 +1,47 @@
+{
+  "labels": {
+    "def:Q": [
+      "3",
+      "6",
+      "definition.3"
+    ],
+    "def:p": [
+      "4",
+      "6",
+      "definition.4"
+    ],
+    "def:q": [
+      "2",
+      "2",
+      "definition.2"
+    ],
+    "def:screen": [
+      "1",
+      "1",
+      "definition.1"
+    ],
+    "sec:genetic": [
+      "6",
+      "5",
+      "section.6"
+    ],
+    "sec:nhis": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "sec:screen": [
+      "2",
+      "1",
+      "section.2"
+    ],
+    "tab:power": [
+      "2",
+      "4",
+      "table.2"
+    ]
+  },
+  "pdf": "13af7134d33f7d7b432012e7039a3cba439943a206c4b786a5330d4ef2f87dba",
+  "source": "9a3bc02228551b1a5d5b6ebe3ac59f2491a1306c2f5fab68e5379e3442db918b",
+  "version": "1.0"
+}
